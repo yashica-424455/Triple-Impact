@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestra AI — AI Fashion Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+
+  <div class="edge-glow edge-top"></div>
+  <div class="edge-glow edge-bottom"></div>
+  <div class="edge-glow edge-left"></div>
+  <div class="edge-glow edge-right"></div>
+
+  <div id="particles"></div>
+
+  <span id="logo">Vestra AI</span>
+  <button id="btn-signin-open" title="Sign In">Sign In</button>
+  <button id="music-toggle" title="Toggle Music"><span id="music-icon">♪</span></button>
+
+  <nav id="nav-dots">
+    <div class="nav-dot active" data-slide="0"></div>
+    <div class="nav-dot" data-slide="1"></div>
+    <div class="nav-dot" data-slide="2"></div>
+    <div class="nav-dot" data-slide="3"></div>
+    <div class="nav-dot" data-slide="4"></div>
+    <div class="nav-dot" data-slide="5"></div>
+    <div class="nav-dot" data-slide="6"></div>
+    <div class="nav-dot" data-slide="7"></div>
+  </nav>
+
+  <div id="progress-line"></div>
+  <div id="transition-overlay"></div>
+
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SIGN IN MODAL -->
+  <div id="signin-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-signin-close">✕</button>
+      <p class="modal-eyebrow">Welcome Back</p>
+      <h3 class="modal-title">Sign In to <em>Vestra AI</em></h3>
+      <div class="modal-fields">
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <input type="email" class="field-input" id="signin-email" placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input type="password" class="field-input" id="signin-password" placeholder="••••••••" />
+        </div>
+      </div>
+      <button class="hero-cta" id="btn-signin-submit" style="width:100%;justify-content:center;margin-top:8px;">Continue →</button>
+      <div class="modal-divider"><span>or</span></div>
+      <button class="google-btn" id="btn-google-signin">
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- SLIDE 0 — LANDING -->
+    <section class="slide" id="slide-0" data-index="0">
+      <div class="slide-inner" style="align-items:center;text-align:center;">
+        <p class="hero-eyebrow">Generative AI · Fashion Intelligence · 2026</p>
+        <h1 class="hero-title">Vestra<em> AI</em></h1>
+        <p class="hero-sub">Your Personal AI Fashion Stylist</p>
+        <div class="hero-line"></div>
+        <button class="hero-cta" id="btn-start">Start Styling <span class="cta-arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- SLIDE 1 — WHO ARE WE STYLING -->
+    <section class="slide" id="slide-1" data-index="1">
+      <div class="slide-inner">
+        <p class="slide-eyebrow">Step One</p>
+        <h2 class="slide-title">Who are we<br><em>styling today?</em></h2>
+        <p class="slide-sub">Click your category to continue instantly</p>
+        <div class="glass-cards user-cards">
+          <div class="gcard" data-value="Women">
+            <span class="gcard-number">01</span>
+            <span class="gcard-label">Women</span>
+            <span class="gcard-sub">Elegant · Refined · Bold</span>
+          </div>
+          <div class="gcard" data-value="Men">
+            <span class="gcard-number">02</span>
+            <span class="gcard-label">Men</span>
+            <span class="gcard-sub">Sharp · Confident · Modern</span>
+          </div>
+          <div class="gcard" data-value="Kids">
+            <span class="gcard-number">03</span>
+            <span class="gcard-label">Kids</span>
+            <span class="gcard-sub">Playful · Bright · Free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — CATEGORY SELECTION -->
+    <section class="slide" id="slide-2" data-index="2">
+      <div class="slide-inner">
+        <p class="slide-eyebrow">Step Two</p>
+        <h2 class="slide-title">What are we<br><em>curating?</em></h2>
+        <p class="slide-sub">Click to select and move forward instantly</p>
+        <div class="category-cards">
+          <div class="gcard" data-value="Clothing">
+            <span class="gcard-label">Clothing</span>
+            <span class="gcard-sub">Outfits &amp; Apparel</span>
+          </div>
+          <div class="gcard" data-value="Accessories">
+            <span class="gcard-label">Accessories</span>
+            <span class="gcard-sub">Jewellery &amp; Bags</span>
+          </div>
+          <div class="gcard" data-value="Makeup">
+            <span class="gcard-label">Makeup</span>
+            <span class="gcard-sub">Beauty &amp; Skincare</span>
+          </div>
+          <div class="gcard" data-value="Footwear">
+            <span class="gcard-label">Footwear</span>
+            <span class="gcard-sub">Shoes &amp; Sandals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 — DEFINE AESTHETIC -->
+    <section class="slide" id="slide-3" data-index="3">
+      <div class="slide-inner">
+        <p class="slide-eyebrow">Step Three</p>
+        <h2 class="slide-title">Define your<br><em>aesthetic</em></h2>
+        <p class="slide-sub">Click a style — optional inputs will appear below</p>
+        <div class="glass-cards style-cards">
+          <div class="gcard" data-value="Traditional">
+            <span class="gcard-label">Traditional</span>
+            <span class="gcard-sub">Sarees · Kurtas · Ethnic</span>
+          </div>
+          <div class="gcard" data-value="Western">
+            <span class="gcard-label">Western</span>
+            <span class="gcard-sub">Dresses · Denim · Urban</span>
+          </div>
+          <div class="gcard" data-value="Indo-Western">
+            <span class="gcard-label">Indo-Western</span>
+            <span class="gcard-sub">Fusion · Contemporary</span>
+          </div>
+        </div>
+        <div class="extras-reveal" id="extras-reveal">
+          <div class="extras-grid">
+            <div class="field-group">
+              <label class="field-label" for="occasion-input">Occasion (optional)</label>
+              <input type="text" class="field-input" id="occasion-input" placeholder="Wedding, Office, Casual..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="budget-input">Budget Range (₹)</label>
+              <input type="number" class="field-input" id="budget-input" placeholder="e.g. 3000" min="0" />
+            </div>
+          </div>
+          <button class="hero-cta" id="btn-style-continue" style="margin-top:20px;padding:14px 44px;font-size:.7rem;">Continue &nbsp;→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 — UPLOAD & AI ANALYSIS -->
+    <section class="slide" id="slide-4" data-index="4">
+      <div class="slide-inner" style="gap:24px;">
+        <p class="slide-eyebrow">Step Four</p>
+        <h2 class="slide-title">Show us<br><em>your style</em></h2>
+        <p class="slide-sub">AI vision analyses your silhouette and colour palette</p>
+        <div class="upload-area">
+          <input type="file" id="file-input" accept="image/*" style="display:none" />
+          <div class="drop-zone" id="drop-zone">
+            <div id="img-preview"></div>
+            <div class="laser-line" id="laser-line"></div>
+            <div class="drop-zone-inner">
+              <div class="drop-icon">
+                <svg viewBox="0 0 24 24" stroke-width="1.5" fill="none" stroke="currentColor" style="width:22px;height:22px;color:var(--gold)">
+                  <path d="M3 9a2 2 0 0 1 2-2h.93a2 2 0 0 0 1.664-.89l.812-1.22A2 2 0 0 1 10.07 4h3.86a2 2 0 0 1 1.664.89l.812 1.22A2 2 0 0 0 18.07 7H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </div>
+              <p class="drop-text">
+                <strong>Click to upload</strong> or drag &amp; drop<br>
+                <span style="font-size:.7rem;opacity:.6;">JPG · PNG · WEBP · optional</span>
+              </p>
+            </div>
+          </div>
+          <div id="scan-ui">
+            <div class="neural-ring" id="neural-ring">
+              <div class="neural-inner">AI<br>Active</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="scan-header">
+                <span class="scan-label">Neural Analysis</span>
+                <span class="scan-pct" id="scan-pct">0%</span>
+              </div>
+              <div class="scan-track"><div class="scan-fill" id="scan-fill"></div></div>
+              <p class="scan-status" id="scan-status">Awaiting input...</p>
+            </div>
+            <div class="scan-metrics">
+              <div class="scan-metric"><span class="sm-val" id="sm-body">—</span><span class="sm-lbl">Body Type</span></div>
+              <div class="scan-metric"><span class="sm-val" id="sm-skin">—</span><span class="sm-lbl">Skin Tone</span></div>
+              <div class="scan-metric"><span class="sm-val" id="sm-match">—</span><span class="sm-lbl">Style Match</span></div>
+            </div>
+            <div id="size-result" style="display:none;text-align:center;margin-top:8px;">
+              <p class="scan-label">Recommended Size</p>
+              <p id="size-value" class="scan-pct" style="font-size:1.6rem;"></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <button class="hero-cta" id="btn-upload" style="padding:14px 36px;font-size:.68rem;">Analyse My Style &nbsp;→</button>
+            <button class="btn-restart" id="btn-skip">Skip Photo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 — RESULTS -->
+    <section class="slide" id="slide-5" data-index="5" style="justify-content:flex-start;padding-top:90px;overflow-y:auto;">
+      <div class="results-wrap">
+        <div style="text-align:center;margin-bottom:8px;">
+          <p class="slide-eyebrow">AI Results</p>
+          <h2 class="slide-title" style="font-size:clamp(2rem,5vw,3.5rem);">Your Style<br><em>Intelligence Report</em></h2>
+        </div>
+        <div class="profile-bar">
+          <div class="pb-stat"><span class="pb-val" id="res-body">—</span><span class="pb-lbl">Body Type</span></div>
+          <div class="pb-stat"><span class="pb-val" id="res-skin">—</span><span class="pb-lbl">Skin Tone</span></div>
+          <div class="pb-stat"><span class="pb-val" id="res-style">—</span><span class="pb-lbl">Style Profile</span></div>
+          <div class="pb-stat"><span class="pb-val" id="res-match">—</span><span class="pb-lbl">Match Score</span></div>
+        </div>
+        <div class="results-grid">
+          <div class="rcard d1"><p class="rcard-tag">Outfit Recommendation</p><p class="rcard-content" id="res-outfit">Generating...</p></div>
+          <div class="rcard d2"><p class="rcard-tag">Accessories</p><p class="rcard-content" id="res-accessory">Generating...</p></div>
+          <div class="rcard d3"><p class="rcard-tag">Makeup &amp; Beauty</p><p class="rcard-content" id="res-makeup">Generating...</p></div>
+          <div class="rcard d4"><p class="rcard-tag">Styling Tips</p><p class="rcard-content" id="res-tips">Generating...</p></div>
+          <div class="rcard d5" style="grid-column:span 2;"><p class="rcard-tag">Budget Intelligence</p><p class="rcard-content" id="res-budget">Generating...</p></div>
+          <div class="shop-card rcard" style="grid-column:1/-1;">
+            <p class="shop-card-title">Shop Your Look — Live Links</p>
+            <div class="shop-links" id="shop-links-container"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:48px;">
+          <button class="hero-cta" id="btn-to-dashboard" style="padding:14px 36px;font-size:.68rem;">View Dashboard &nbsp;→</button>
+          <button class="btn-restart" id="btn-restart">↺ &nbsp; Style Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 — DASHBOARD -->
+    <section class="slide" id="slide-6" data-index="6" style="justify-content:flex-start;padding-top:90px;overflow-y:auto;">
+      <div class="dashboard-wrap">
+        <div style="text-align:center;margin-bottom:32px;">
+          <p class="slide-eyebrow">Your Profile</p>
+          <h2 class="slide-title" style="font-size:clamp(1.8rem,4vw,3rem);">Style <em>Dashboard</em></h2>
+          <p class="slide-sub" style="margin-bottom:0;">Welcome back, <span id="dash-name">Guest</span></p>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <div class="dash-ring">
+              <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fill ring-purple" id="ring-explore-fill" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/></svg>
+              <span class="dash-ring-val" id="val-explore">0%</span>
+            </div>
+            <p class="dash-stat-lbl">Style Exploration</p>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-ring">
+              <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fill ring-gold" id="ring-match-fill" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/></svg>
+              <span class="dash-ring-val" id="val-match">0%</span>
+            </div>
+            <p class="dash-stat-lbl">AI Match Confidence</p>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-ring">
+              <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fill ring-teal" id="ring-looks-fill" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/></svg>
+              <span class="dash-ring-val" id="val-looks">0</span>
+            </div>
+            <p class="dash-stat-lbl">Looks Generated</p>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-ring">
+              <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fill ring-rose" id="ring-growth-fill" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/></svg>
+              <span class="dash-ring-val" id="val-growth">0%</span>
+            </div>
+            <p class="dash-stat-lbl">Personal Style Growth</p>
+          </div>
+        </div>
+        <div class="dash-chart-wrap">
+          <p class="dash-chart-title">Monthly Style Activity</p>
+          <div class="dash-bars" id="dash-bars"></div>
+          <div class="dash-bar-labels">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:24px;margin-bottom:48px;">
+          <button class="hero-cta" id="btn-to-about" style="padding:14px 36px;font-size:.68rem;">About Vestra AI &nbsp;→</button>
+          <button class="btn-restart" id="btn-dash-restart">↺ &nbsp; New Session</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 — ABOUT VESTRA AI -->
+    <section class="slide" id="slide-7" data-index="7" style="justify-content:flex-start;padding-top:90px;overflow-y:auto;">
+      <div class="overview-wrap">
+        <div class="overview-hero">
+          <p class="slide-eyebrow">About the Platform</p>
+          <h2 class="slide-title" style="font-size:clamp(2.2rem,6vw,4rem);">About<br><em>Vestra AI</em></h2>
+          <p class="overview-desc">Vestra AI is an intelligent fashion recommendation platform that analyzes individuality, body harmony and evolving trends to help users discover confident styling choices.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="overview-card ov-card-1">
+            <div class="ov-card-icon">◈</div>
+            <h3 class="ov-card-title">About Vestra AI</h3>
+            <p class="ov-card-text">Vestra AI combines generative AI with fashion expertise to create a truly personal styling experience. Whether you prefer traditional elegance, modern western trends, or Indo-Western fusion — our AI curates looks that speak your language.</p>
+          </div>
+          <div class="overview-card ov-card-2">
+            <div class="ov-card-icon">◎</div>
+            <h3 class="ov-card-title">How AI Styling Works</h3>
+            <p class="ov-card-text">Our neural engine analyzes your body proportions, skin tone, and style preferences to generate hyper-personalized recommendations. It cross-references thousands of fashion data points to suggest the perfect outfit, accessories, and makeup palette for any occasion.</p>
+          </div>
+          <div class="overview-card ov-card-3">
+            <div class="ov-card-icon">◉</div>
+            <h3 class="ov-card-title">Future Vision</h3>
+            <p class="ov-card-text">We are building toward real-time virtual try-on, AI-powered wardrobe management, seasonal trend forecasting, and a community-driven style exchange platform. Vestra AI will become your lifelong digital stylist.</p>
+          </div>
+        </div>
+        <div class="overview-divider"></div>
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <span class="footer-logo">Vestra AI</span>
+            <p class="footer-tagline">Your Personal AI Fashion Stylist</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link social-ig">
+              <span class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></span>Instagram
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link social-fb">
+              <span class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>Facebook
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link social-tw">
+              <span class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>X / Twitter
+            </a>
+          </div>
+          <div class="footer-bottom">
+            <p>© 2026 Vestra AI — Powered by Generative AI</p>
+            <button class="btn-restart" id="btn-final-restart" style="margin-top:16px;">↺ &nbsp; Start New Session</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
